@@ -60,6 +60,7 @@ export default function PaymentScreen() {
           <ThemedText type="subtitle" style={{ color: '#fff' }}>Checkout - £{amount || '0.00'}</ThemedText>
         </TouchableOpacity>
       </ThemedView>
+      <ThemedText style={styles.footerText}>Powered by YQN Pay</ThemedText>
     </ScrollView>
   );
 }
@@ -68,9 +69,9 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
     padding: 20,
-    flex: 1,
   },
   contentContainer: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     width: '100%',
     justifyContent: 'center',
-    marginTop: -65,
+    marginTop: -100,
   },
   button: {
     backgroundColor: '#000',
@@ -144,5 +145,14 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: {
     opacity: 0.4,
+  },
+  footerText: {
+    position: 'absolute',
+    bottom: -20,
+    left: 0,
+    right: 0,
+    textAlign: 'center',
+    fontSize: 10,
+    color: '#aaa',
   },
 });

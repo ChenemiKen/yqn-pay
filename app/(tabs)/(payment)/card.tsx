@@ -73,6 +73,7 @@ export default function CardScreen() {
                     </>
                 )}
             </ScrollView>
+            <ThemedText style={styles.footerText}>Powered by YQN Pay</ThemedText>
         </View >
     );
 }
@@ -114,5 +115,14 @@ const styles = StyleSheet.create({
         marginTop: 60,
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    footerText: {
+        position: 'absolute',
+        bottom: 20,
+        left: 0,
+        right: 0,
+        textAlign: 'center',
+        fontSize: 10,
+        color: '#aaa',
     },
 });

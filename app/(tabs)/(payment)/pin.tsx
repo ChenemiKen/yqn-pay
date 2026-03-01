@@ -10,6 +10,8 @@ export default function PinScreen() {
 
     const [isLoading, setIsLoading] = useState(false);
     const [showToast, setShowToast] = useState(false);
+    const [toastMessage, setToastMessage] = useState('');
+    const [toastType, setToastType] = useState<'success' | 'error'>('success');
     const toastOpacity = useRef(new Animated.Value(0)).current;
 
     const handleChange = (text: string, index: number) => {
@@ -34,11 +36,18 @@ export default function PinScreen() {
         setIsLoading(true);
         setTimeout(() => {
             setIsLoading(false);
-            showSuccessToast();
+            const enteredPin = pin.join('');
+            if (enteredPin === '1234') {
+                showToastMessage('Payment Successful!', 'success');
+            } else {
+                showToastMessage('Invalid PIN', 'error');
+            }
         }, 5000);
     };
 
-    const showSuccessToast = () => {
+    const showToastMessage = (message: string, type: 'success' | 'error') => {
+        setToastMessage(message);
+        setToastType(type);
         setShowToast(true);
         Animated.sequence([
             Animated.timing(toastOpacity, {
@@ -54,10 +63,12 @@ export default function PinScreen() {
             })
         ]).start(() => {
             setShowToast(false);
-            if (router.canDismiss()) {
-                router.dismissAll();
+            if (type === 'success') {
+                if (router.canDismiss()) {
+                    router.dismissAll();
+                }
+                router.replace('/(tabs)/transactions');
             }
-            router.replace('/(tabs)/transactions');
         });
     };
 
@@ -90,10 +101,11 @@ export default function PinScreen() {
 
                 {showToast && (
                     <Animated.View style={[styles.toastContainer, { opacity: toastOpacity }]}>
-                        <MaterialIcons name="check-circle" size={24} color="#4ade80" />
-                        <ThemedText style={styles.toastText}>Payment Successful!</ThemedText>
+                        <MaterialIcons name={toastType === 'success' ? "check-circle" : "error"} size={24} color={toastType === 'success' ? "#4ade80" : "#ef4444"} />
+                        <ThemedText style={styles.toastText}>{toastMessage}</ThemedText>
                     </Animated.View>
                 )}
+                <ThemedText style={styles.footerText}>Powered by YQN Pay</ThemedText>
             </View>
         </TouchableWithoutFeedback>
     );
@@ -134,7 +146,7 @@ const styles = StyleSheet.create({
     },
     toastContainer: {
         position: 'absolute',
-        bottom: 50,
+        top: 80,
         backgroundColor: '#333',
         paddingVertical: 12,
         paddingHorizontal: 24,
@@ -151,5 +163,11 @@ const styles = StyleSheet.create({
     toastText: {
         color: '#fff',
         fontWeight: '600',
+    },
+    footerText: {
+        position: 'absolute',
+        bottom: 20,
+        fontSize: 10,
+        color: '#aaa',
     },
 });
